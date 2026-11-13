@@ -14,7 +14,8 @@ export const PRODUCTS: Product[] = [
   { slug: 'nova-cut', name: 'Nova Cut', tagline: 'A video and photo editor for Windows.', url: 'https://nova-cut-site.shadylabs.workers.dev', public: true },
   { slug: 'nova-help', name: 'Nova.Help', tagline: 'Support for every Nova product.', url: 'https://nova-help.shadylabs.workers.dev', public: true },
   { slug: 'nova-legal', name: 'Nova Legal', tagline: 'Legal information for the Nova ecosystem.', url: 'https://nova-legal.shadylabs.workers.dev', public: true },
-  { slug: 'replay-gg', name: 'Replay.gg', tagline: 'Record full sessions or save the moment you almost missed.', url: 'https://replay-gg-site.shadylabs.workers.dev', public: true }
+  { slug: 'replay-gg', name: 'Replay.gg', tagline: 'Record full sessions or save the moment you almost missed.', url: 'https://replay-gg-site.shadylabs.workers.dev', public: true },
+  { slug: 'vexa', name: 'Vexa', tagline: 'A web browser that keeps your browsing on your own computer.', url: 'https://vexa.shadylabs.workers.dev', public: true }
 ];
 
 export const reviewable = (slug: string) => PRODUCTS.find(p => p.slug === slug && p.public);

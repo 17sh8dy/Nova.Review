@@ -34,12 +34,14 @@ const APPS: Item[] = [
   { id: 'nova-cut', label: 'Nova Cut', tagline: 'Create and edit', icon: ICON.cut, kind: 'link', url: 'https://nova-cut-site.shadylabs.workers.dev/' },
   { id: 'replay-gg', label: 'Replay.GG', tagline: 'Record and clip gameplay', icon: ICON.play, kind: 'link', url: 'https://replay-gg-site.shadylabs.workers.dev/' },
   { id: 'atlas', label: 'Atlas', tagline: 'Your desktop assistant', icon: ICON.spark, kind: 'link', url: 'https://atlas-website.shadylabs.workers.dev/' },
+  { id: 'vexa', label: 'Vexa', tagline: 'Browse the web', icon: ICON.globe, kind: 'link', url: 'https://vexa.shadylabs.workers.dev/' },
   { id: 'nova-games', label: 'Nova Games', tagline: 'Coming soon', icon: ICON.play, kind: 'soon' }
 ];
 
 const SITES: Item[] = [
   { id: 'nova-help', label: 'Nova.Help', tagline: 'Support and guides', icon: ICON.help, kind: 'link', url: 'https://nova-help.shadylabs.workers.dev/' },
   { id: 'atlas-site', label: 'Atlas Website', tagline: 'Download and learn about Atlas', icon: ICON.spark, kind: 'link', url: 'https://atlas-website.shadylabs.workers.dev/' },
+  { id: 'vexa-site', label: 'Vexa Website', tagline: 'Download and learn about Vexa', icon: ICON.globe, kind: 'link', url: 'https://vexa.shadylabs.workers.dev/' },
   { id: 'replay-gg-site', label: 'Replay.GG Website', tagline: 'Download and learn about Replay.GG', icon: ICON.play, kind: 'link', url: 'https://replay-gg-site.shadylabs.workers.dev/' },
   { id: 'nova', label: 'Nova', tagline: 'The Nova home page', icon: ICON.globe, kind: 'link', url: 'https://nova-780.pages.dev/' },
   { id: 'nova-legal', label: 'Nova Legal', tagline: 'Terms and privacy', icon: ICON.doc, kind: 'link', url: 'https://nova-legal.shadylabs.workers.dev/' },
