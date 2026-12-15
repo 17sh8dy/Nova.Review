@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { api } from '../auth.tsx';
 import { siteSlug } from '../lib/products.ts';
+import { ProductIcon, productColor } from '../components/ProductIcon.tsx';
 import { Stars } from '../ui.tsx';
 
 interface Summary {
@@ -65,9 +66,10 @@ export default function Home({ go }: { go: (to: string) => void }) {
       {error && <p className="error">{error}</p>}
       <div className="grid">
         {products?.map(p => (
-          <div key={p.slug} className="card">
+          <div key={p.slug} className="card" style={{ '--tint': productColor(p.slug) } as CSSProperties}>
             <CardMenu product={p} go={go} />
             <a className="card__link" href={`/p/${p.slug}`} onClick={e => (e.preventDefault(), go(`/p/${p.slug}`))}>
+              <ProductIcon slug={p.slug} />
               <h2>{p.name}</h2>
               <p className="muted">{p.tagline}</p>
               {p.count ? (

@@ -24,7 +24,7 @@ h2, h3, h4 { margin: 0 0 4px; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .card { color: var(--text); display: block; transition: border-color 0.15s, transform 0.15s; }
-.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card:hover { border-color: var(--tint, var(--accent)); transform: translateY(-2px); }
 .card p { margin: 0 0 12px; }
 .summary { display: inline-flex; align-items: center; gap: 6px; }
 .summary .peek-rating__row, .panel .peek-rating__row { padding-top: 0; }
@@ -62,11 +62,13 @@ button.link.danger { color: var(--danger); }
 .card { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
 .card { position: relative; }
 .card__link { color: var(--text); }
-.card__link h2 { padding-right: 32px; }
+.product-icon { display: grid; place-items: center; flex: none; margin-bottom: 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 16%, transparent); }
 .card:hover { transform: none; }
-.card__link:hover h2 { color: var(--accent); }
+.card__link:hover h2 { color: var(--tint); }
 .more.card__more { position: absolute; top: 12px; right: 12px; }
 .card__more .more__menu { left: auto; right: 0; min-width: 190px; }
+.more.card__more > .more__btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--text); }
+.more.card__more > .more__btn:hover, .more.card__more > .more__btn[aria-expanded='true'] { border-color: var(--tint, var(--accent)); }
 .switch { display: inline-flex; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
 .switch button { background: none; color: var(--muted); padding: 6px 16px; }
 .switch button[aria-pressed='true'] { background: var(--accent); color: #0e0d12; }

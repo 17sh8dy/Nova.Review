@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, useAuth } from '../auth.tsx';
 import { pairOf, siteSlug } from '../lib/products.ts';
+import { ProductIcon } from '../components/ProductIcon.tsx';
 import { Avatar, Badge, date, ReportMenu, ReviewForm, Stars, StatusPill, SuggestionForm, type Review, type Suggestion } from '../ui.tsx';
 
 interface Product {
@@ -60,6 +61,7 @@ export default function ProductPage({ slug, go }: { slug: string; go: (to: strin
       <a href="/" className="back" onClick={e => (e.preventDefault(), go('/'))}>← All products</a>
       <div className="head">
         <div>
+          <ProductIcon slug={pair?.slug ?? slug} size={52} />
           <h1>{data.product.name}</h1>
           <p className="lede">{data.product.tagline}</p>
         </div>
