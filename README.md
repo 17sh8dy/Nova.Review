@@ -6,6 +6,7 @@ Star rating is React Bits' Peek Rating (`src/components/PeekRating.*`, copied fr
 - `npm run build` then `npm run db:local` then `npx wrangler dev` serves app + API on :8787
 - `npm test` runs the validation/catalog tests
 - `src/lib/products.ts` is the product catalog; set `public: true` when a product ships
+- `hasSite: true` marks an app that also has a website: the two are reviewed separately (`atlas` and `atlas-site`)
 
 ## Accounts
 Optional Nova Account sign-in via the shared device grant (`@nova/account-client`, product `nova-review`,

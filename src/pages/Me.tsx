@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, useAuth } from '../auth.tsx';
-import { NOVA_PROFILE_URL, PRODUCTS } from '../lib/products.ts';
+import { NOVA_PROFILE_URL, productName } from '../lib/products.ts';
 import BellToggle from '../components/BellToggle.tsx';
 import { Avatar, date, Stars, StatusPill, type Review, type Suggestion } from '../ui.tsx';
 
@@ -25,7 +25,6 @@ interface Activity {
   removals: Removal[];
 }
 
-const nameOf = (slug: string) => PRODUCTS.find(p => p.slug === slug)?.name ?? slug;
 
 export default function Me({ go }: { go: (to: string) => void }) {
   const { signedIn, me, refreshMe, signIn, signOut } = useAuth();
@@ -87,7 +86,7 @@ export default function Me({ go }: { go: (to: string) => void }) {
       <div className="reviews">
         {data.reviews.map(r => (
           <article key={r.id} className="panel">
-            <p className="muted meta"><b>{nameOf(r.product)}</b> · {date(r.createdAt)}</p>
+            <p className="muted meta"><b>{productName(r.product)}</b> · {date(r.createdAt)}</p>
             <Stars value={r.rating} size={16} />
             <h4>{r.title}</h4>
             <p className="body">{r.body}</p>
@@ -111,7 +110,7 @@ export default function Me({ go }: { go: (to: string) => void }) {
       <div className="reviews">
         {data.suggestions.map(s => (
           <article key={s.id} className="panel">
-            <p className="muted meta"><b>{nameOf(s.product)}</b> · {date(s.createdAt)} · ▲ {s.votes}</p>
+            <p className="muted meta"><b>{productName(s.product)}</b> · {date(s.createdAt)} · ▲ {s.votes}</p>
             <h4>{s.title} <StatusPill status={s.status} /></h4>
             <p className="body">{s.body}</p>
             <p className="actions">
@@ -137,7 +136,7 @@ export default function Me({ go }: { go: (to: string) => void }) {
           <ol className="removals">
             {data.removals.map(r => (
               <li key={r.id}>
-                <b>{nameOf(r.product)} {r.kind} deleted</b> <span className="muted">· "{r.title}" · {date(r.createdAt)}</span>
+                <b>{productName(r.product)} {r.kind} deleted</b> <span className="muted">· "{r.title}" · {date(r.createdAt)}</span>
                 <br />
                 <span className="muted">{r.reason ? `Reason: ${r.reason}` : 'There was no reason given.'}</span>
               </li>

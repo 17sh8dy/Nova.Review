@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateReview, validateSuggestion, LIMITS } from '../src/lib/validate.ts';
-import { PRODUCTS, reviewable } from '../src/lib/products.ts';
+import { PRODUCTS, pairOf, productName, reviewable, TARGETS } from '../src/lib/products.ts';
 
 const good = { rating: 4, title: 'Great', body: 'Works really well for me.', author: 'Sam', showName: true };
 
@@ -30,10 +30,19 @@ test('rejects non-objects', () => {
   }
 });
 test('suggestions need no rating', () => assert.ok(validateSuggestion({ title: 'Dark mode', body: 'Please add a dark mode.' }).ok));
-test('catalog is the five Nova products, all with a visit link', () => {
+test('catalog is the Nova products, all with a visit link', () => {
   assert.deepEqual(PRODUCTS.map(p => p.slug), ['atlas', 'nova', 'nova-cut', 'nova-help', 'nova-legal', 'replay-gg', 'vexa']);
   for (const p of PRODUCTS) assert.match(p.url, /^https:\/\//);
   assert.equal(reviewable('nope'), undefined);
+});
+
+test('only products with an app and a website can have each reviewed separately', () => {
+  assert.deepEqual(TARGETS.filter(t => t.slug.endsWith('-site')).map(t => t.slug), ['atlas-site', 'nova-cut-site', 'replay-gg-site', 'vexa-site']);
+  assert.equal(reviewable('atlas-site')?.name, 'Atlas Website');
+  assert.equal(reviewable('nova-help-site'), undefined);
+  assert.equal(productName('vexa-site'), 'Vexa Website');
+  assert.equal(pairOf('vexa-site')?.slug, 'vexa');
+  assert.equal(pairOf('nova'), undefined);
 });
 
 import { validateReport } from '../src/lib/validate.ts';

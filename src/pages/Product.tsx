@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, useAuth } from '../auth.tsx';
+import { pairOf, siteSlug } from '../lib/products.ts';
 import { Avatar, Badge, date, ReportMenu, ReviewForm, Stars, StatusPill, SuggestionForm, type Review, type Suggestion } from '../ui.tsx';
 
 interface Product {
@@ -43,6 +44,7 @@ export default function ProductPage({ slug, go }: { slug: string; go: (to: strin
   if (!data) return <p className="muted">Loading…</p>;
 
   const mine = data.reviews.find(r => r.mine);
+  const pair = pairOf(slug);
   const vote = async (s: Suggestion) => {
     setVoteError('');
     try {
@@ -61,8 +63,16 @@ export default function ProductPage({ slug, go }: { slug: string; go: (to: strin
           <h1>{data.product.name}</h1>
           <p className="lede">{data.product.tagline}</p>
         </div>
-        <a className="button" href={data.product.url} target="_blank" rel="noopener noreferrer">Visit {data.product.name} ↗</a>
+        <a className="button" href={data.product.url} target="_blank" rel="noopener noreferrer">Visit {pair?.name ?? data.product.name} ↗</a>
       </div>
+
+      {pair && (
+        <div className="switch" role="group" aria-label="What are you reviewing?">
+          {([['App', pair.slug], ['Website', siteSlug(pair.slug)]] as const).map(([label, to]) => (
+            <button key={to} type="button" aria-pressed={slug === to} onClick={() => slug !== to && go(`/p/${to}`)}>{label}</button>
+          ))}
+        </div>
+      )}
 
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Reviews ({data.count})</button>

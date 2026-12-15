@@ -1,4 +1,4 @@
-import { PRODUCTS, reviewable, STATUS_LABELS, SUGGESTION_STATUSES, type SuggestionStatus } from '../src/lib/products.ts';
+import { PRODUCTS, productName, reviewable, siteSlug, STATUS_LABELS, SUGGESTION_STATUSES, type SuggestionStatus } from '../src/lib/products.ts';
 import { cleanReason, validateReport, validateReview, validateSuggestion } from '../src/lib/validate.ts';
 import { resolveViewer, syncAvatar, type Viewer } from './auth.ts';
 import { passesTurnstile, type TurnstileEnv } from './turnstile.ts';
@@ -95,12 +95,16 @@ async function handle(req: Request, env: Env, path: string, viewer: Viewer): Pro
     ]);
     const stats = new Map(rows<{ product: string; count: number; average: number }>(rev).map(r => [r.product, r]));
     const open = new Map(rows<{ product: string; n: number }>(sug).map(r => [r.product, r.n]));
+    const tally = (slug: string) => ({
+      count: stats.get(slug)?.count ?? 0,
+      average: stats.get(slug)?.average ?? 0,
+      openSuggestions: open.get(slug) ?? 0
+    });
     return json(
       PRODUCTS.filter(p => p.public).map(p => ({
         ...p,
-        count: stats.get(p.slug)?.count ?? 0,
-        average: stats.get(p.slug)?.average ?? 0,
-        openSuggestions: open.get(p.slug) ?? 0
+        ...tally(p.slug),
+        website: p.hasSite ? tally(siteSlug(p.slug)) : null
       }))
     );
   }
@@ -471,7 +475,7 @@ async function admin(req: Request, env: Env, path: string, viewer: Viewer): Prom
   if (s.account_id && s.status !== status) {
     const prefs = await env.DB.prepare('SELECT notify FROM profiles WHERE account_id = ?').bind(s.account_id).first<{ notify: number }>();
     if (prefs?.notify) {
-      const name = PRODUCTS.find(p => p.slug === s.product)?.name ?? s.product;
+      const name = productName(s.product);
       const message =
         status === 'done'
           ? `Your suggestion "${s.title}" has been implemented in ${name}!`
@@ -494,7 +498,12 @@ export default {
     const viewer = await resolveViewer(req, env);
     // A token that Nova no longer accepts is a sign-out, and the client needs to hear it.
     if (viewer.kind === 'invalid') return fail('Signed out.', 401);
-    if (viewer.kind === 'unavailable') return fail('Nova Accounts is unreachable right now.', 503);
+    if (viewer.kind === 'unavailable') {
+      // Reading is public, so a signed-in visitor still gets the pages (as a guest) while Nova is down.
+      if (req.method === 'GET' && /^\/api\/(products(\/[a-z0-9-]+\/(reviews|suggestions))?|avatars\/[0-9a-f]+)$/.test(path))
+        return handle(req, env, path, { kind: 'guest' });
+      return fail('Nova Accounts is unreachable right now.', 503);
+    }
     if (viewer.kind === 'account') {
       await env.DB.prepare(
         `INSERT INTO profiles (account_id, display_name, updated_at) VALUES (?, ?, ?)

@@ -60,9 +60,16 @@ button.link.danger { color: var(--danger); }
 .tabs button { background: none; color: var(--muted); border-radius: 8px 8px 0 0; padding: 10px 16px; }
 .tabs button[aria-selected='true'] { color: var(--text); box-shadow: inset 0 -2px var(--accent); }
 .card { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
-.card > a:first-child { color: var(--text); }
+.card { position: relative; }
+.card__link { color: var(--text); }
+.card__link h2 { padding-right: 32px; }
 .card:hover { transform: none; }
-.card a:first-child:hover h2 { color: var(--accent); }
+.card__link:hover h2 { color: var(--accent); }
+.more.card__more { position: absolute; top: 12px; right: 12px; }
+.card__more .more__menu { left: auto; right: 0; min-width: 190px; }
+.switch { display: inline-flex; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+.switch button { background: none; color: var(--muted); padding: 6px 16px; }
+.switch button[aria-pressed='true'] { background: var(--accent); color: #0e0d12; }
 .card .button { align-self: flex-start; }
 .badge { font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
 .pill { font-size: 11px; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; font-weight: 600; border: 1px solid var(--line); color: var(--muted); }

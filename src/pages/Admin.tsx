@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, useAuth } from '../auth.tsx';
-import { PRODUCTS, STATUS_LABELS, SUGGESTION_STATUSES, type SuggestionStatus } from '../lib/products.ts';
+import { productName, STATUS_LABELS, SUGGESTION_STATUSES, type SuggestionStatus } from '../lib/products.ts';
 import { REASON_LIMIT, REPORT_LABELS, type ReportReason } from '../lib/validate.ts';
 import { date, Stars, type Review, type Suggestion } from '../ui.tsx';
 
@@ -16,7 +16,6 @@ interface Reported {
   notes: string;
 }
 
-const nameOf = (slug: string) => PRODUCTS.find(p => p.slug === slug)?.name ?? slug;
 
 /** Asks for the sentence or two the author will see, then removes. The reason is optional. */
 function RemoveBox({ kind, onRemove, onCancel }: { kind: string; onRemove: (reason: string) => void; onCancel: () => void }) {
@@ -98,7 +97,7 @@ export default function Admin() {
               <article key={key} className="panel">
                 <div className="admin-row">
                   <div>
-                    <p className="muted meta"><b>{nameOf(r.product)}</b> · {r.type} · {r.author} · <b>{r.count} report{r.count === 1 ? '' : 's'}</b>: {reasons}</p>
+                    <p className="muted meta"><b>{productName(r.product)}</b> · {r.type} · {r.author} · <b>{r.count} report{r.count === 1 ? '' : 's'}</b>: {reasons}</p>
                     <h4>{r.title}</h4>
                     <p className="body">{r.body}</p>
                     {notes.length > 0 && <p className="muted small">Notes: {notes.join(' · ')}</p>}
@@ -117,7 +116,7 @@ export default function Admin() {
             <article key={s.id} className="panel">
               <div className="admin-row">
                 <div>
-                  <p className="muted meta"><b>{nameOf(s.product)}</b> · {date(s.createdAt)} · ▲ {s.votes} · {s.author}</p>
+                  <p className="muted meta"><b>{productName(s.product)}</b> · {date(s.createdAt)} · ▲ {s.votes} · {s.author}</p>
                   <h4>{s.title}</h4>
                   <p className="body">{s.body}</p>
                 </div>
@@ -140,7 +139,7 @@ export default function Admin() {
             <article key={r.id} className="panel">
               <div className="admin-row">
                 <div>
-                  <p className="muted meta"><b>{nameOf(r.product)}</b> · {date(r.createdAt)} · {r.author}</p>
+                  <p className="muted meta"><b>{productName(r.product)}</b> · {date(r.createdAt)} · {r.author}</p>
                   <Stars value={r.rating} size={16} />
                   <h4>{r.title}</h4>
                   <p className="body">{r.body}</p>
